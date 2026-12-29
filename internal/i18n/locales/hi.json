@@ -532,5 +532,10 @@
     "psu_not_charging": "चार्ज नहीं हो रही",
     "psu_status_unknown": "अज्ञात",
     "si_ac_adapter": "AC एडॉप्टर",
-    "si_wireless": "वायरलेस मॉड्यूल"
+    "si_wireless": "वायरलेस मॉड्यूल",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

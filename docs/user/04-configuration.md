@@ -283,6 +283,8 @@ Key points:
 - **`base_path`** serves *every* route (UI, API, WebSocket, `/metrics`, `/health`) under a
   prefix — for reverse proxies that forward the prefix intact. See
   [Reverse Proxy](13-reverse-proxy.md#base-path-sub-path-hosting).
+- **`update_check`** (default `false`) enables `/api/update-check` and the dashboard footer button
+  to query GitHub Releases for newer Kula versions. Disabled by default so Kula never phones home.
 - **`unix_socket`** replaces the TCP listener — ideal behind a local nginx. If the socket's
   permissions cannot be set to `unix_socket_mode`, Kula removes it and does not start. Its path
   can be at most 107 bytes long.

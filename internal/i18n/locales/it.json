@@ -532,5 +532,10 @@
     "psu_not_charging": "Non in carica",
     "psu_status_unknown": "Sconosciuto",
     "si_ac_adapter": "Alimentatore AC",
-    "si_wireless": "Modulo wireless"
+    "si_wireless": "Modulo wireless",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

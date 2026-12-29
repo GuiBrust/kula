@@ -532,5 +532,10 @@
     "psu_not_charging": "Wird nicht geladen",
     "psu_status_unknown": "Unbekannt",
     "si_ac_adapter": "Netzteil",
-    "si_wireless": "Funkmodul"
+    "si_wireless": "Funkmodul",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

@@ -532,5 +532,10 @@
     "psu_not_charging": "Nie ładuje się",
     "psu_status_unknown": "Nieznany",
     "si_ac_adapter": "Zasilacz sieciowy",
-    "si_wireless": "Moduł bezprzewodowy"
+    "si_wireless": "Moduł bezprzewodowy",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

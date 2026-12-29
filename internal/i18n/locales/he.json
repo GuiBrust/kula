@@ -532,5 +532,10 @@
     "psu_not_charging": "לא בטעינה",
     "psu_status_unknown": "לא ידוע",
     "si_ac_adapter": "מתאם מתח",
-    "si_wireless": "מודול אלחוטי"
+    "si_wireless": "מודול אלחוטי",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

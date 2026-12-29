@@ -532,5 +532,10 @@
     "psu_not_charging": "Not charging",
     "psu_status_unknown": "Unknown",
     "si_ac_adapter": "AC adapter",
-    "si_wireless": "Wireless"
+    "si_wireless": "Wireless",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

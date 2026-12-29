@@ -532,5 +532,10 @@
     "psu_not_charging": "چارج نہیں ہو رہی",
     "psu_status_unknown": "نامعلوم",
     "si_ac_adapter": "AC اڈاپٹر",
-    "si_wireless": "وائرلیس ماڈیول"
+    "si_wireless": "وائرلیس ماڈیول",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

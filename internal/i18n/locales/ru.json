@@ -532,5 +532,10 @@
     "psu_not_charging": "Не заряжается",
     "psu_status_unknown": "Неизвестно",
     "si_ac_adapter": "Блок питания",
-    "si_wireless": "Беспроводной модуль"
+    "si_wireless": "Беспроводной модуль",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

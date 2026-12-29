@@ -532,5 +532,10 @@
     "psu_not_charging": "Không sạc",
     "psu_status_unknown": "Không xác định",
     "si_ac_adapter": "Bộ đổi nguồn AC",
-    "si_wireless": "Mô-đun không dây"
+    "si_wireless": "Mô-đun không dây",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

@@ -532,5 +532,10 @@
     "psu_not_charging": "Nu se încarcă",
     "psu_status_unknown": "Necunoscută",
     "si_ac_adapter": "Adaptor de alimentare",
-    "si_wireless": "Modul fără fir"
+    "si_wireless": "Modul fără fir",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

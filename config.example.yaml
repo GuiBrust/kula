@@ -127,6 +127,11 @@ web:
   # Can also be set via the KULA_BASE_PATH env var.
   base_path: ""
 
+  # Allow authenticated dashboard users to check GitHub Releases for newer
+  # Kula versions via /api/update-check (default: false). Disabled by default
+  # so Kula never makes outbound connections unless explicitly opted in.
+  update_check: false
+
   # Listen on a Unix domain socket instead of a TCP port. When set, the TCP
   # listener is NOT opened — useful behind a local reverse proxy (nginx).
   # Must be an absolute path.

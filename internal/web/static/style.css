@@ -4971,3 +4971,22 @@ html.a11y-focus-outline :focus-visible {
     font-size: 0.75rem;
     color: var(--text-secondary);
 }
+
+.footer-update-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.footer-update-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.footer-update-link {
+    color: #10b981;
+    font-weight: 600;
+}

@@ -47,6 +47,8 @@ var commands = []struct {
 		"Displays storage tier resolution, coverage, and file information. Exits 1\nwhen a tier file exists but cannot be inspected."},
 	{"disks", "List available disks and partitions with persistent IDs",
 		"Lists available disks and partitions with their persistent IDs. It reads no\nconfig and creates none: -config is accepted and ignored."},
+	{"update", "Check for or install the latest Kula release",
+		"Checks GitHub Releases for a newer Kula release and optionally installs\nit after verifying CHECKSUMS.sha256.txt. It reads no config and creates none."},
 }
 
 const globalFlagsHelp = `  -config string  Path to configuration file (default "config.yaml")
@@ -54,6 +56,10 @@ const globalFlagsHelp = `  -config string  Path to configuration file (default "
 `
 
 const verboseFlagHelp = `  --verbose       Include the latest recorded metrics from each tier
+`
+
+const updateFlagsHelp = `  --check         Only check for a newer release without installing
+  -y, --yes       Skip confirmation prompt when installing
 `
 
 func printUsage(w io.Writer) {
@@ -71,9 +77,11 @@ func printUsage(w io.Writer) {
 // commandFlags are the flags that may follow a command: the global -config,
 // -h and --help, and the command's own.
 type commandFlags struct {
-	set     *flag.FlagSet
-	config  string
-	verbose bool // inspect
+	set       *flag.FlagSet
+	config    string
+	verbose   bool // inspect
+	checkOnly bool // update
+	assumeYes bool // update
 }
 
 // newCommandFlags returns the flags of a command in commands. -h and --help
@@ -85,6 +93,11 @@ func newCommandFlags(command string, stderr io.Writer) *commandFlags {
 	if command == "inspect" {
 		f.set.BoolVar(&f.verbose, "verbose", false, "include the latest recorded metrics from each tier")
 	}
+	if command == "update" {
+		f.set.BoolVar(&f.checkOnly, "check", false, "only check for a newer release")
+		f.set.BoolVar(&f.assumeYes, "yes", false, "skip confirmation prompt")
+		f.set.BoolVar(&f.assumeYes, "y", false, "skip confirmation prompt")
+	}
 	f.set.Usage = func() {
 		for _, c := range commands {
 			if c.name != command {
@@ -93,6 +106,9 @@ func newCommandFlags(command string, stderr io.Writer) *commandFlags {
 			fmt.Fprintf(stderr, "Usage: kula [global flags] %s [flags]\n\n%s\n\nFlags:\n%s", c.name, c.help, globalFlagsHelp)
 			if command == "inspect" {
 				fmt.Fprint(stderr, verboseFlagHelp)
+			}
+			if command == "update" {
+				fmt.Fprint(stderr, updateFlagsHelp)
 			}
 		}
 	}
@@ -182,7 +198,7 @@ func main() {
 	case errors.Is(err, flag.ErrHelp):
 		return
 	case errors.Is(err, errUnknownCommand):
-		fmt.Fprintf(os.Stderr, "Unknown command: %s\nUsage: kula [flags] [serve|tui|hash-password|inspect|disks] [flags]\n", inv.command)
+		fmt.Fprintf(os.Stderr, "Unknown command: %s\nUsage: kula [flags] [serve|tui|hash-password|inspect|disks|update] [flags]\n", inv.command)
 		os.Exit(1)
 	case err != nil:
 		os.Exit(2)
@@ -202,6 +218,11 @@ func main() {
 			os.Exit(1)
 		}
 		return
+	}
+	if cmd == "update" {
+		f := newCommandFlags("update", os.Stderr)
+		_ = f.set.Parse(inv.args)
+		os.Exit(runUpdate(f.checkOnly, f.assumeYes))
 	}
 
 	// An explicit -config, before or after the command, must be read: one

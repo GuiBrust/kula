@@ -532,5 +532,10 @@
     "psu_not_charging": "充電していません",
     "psu_status_unknown": "不明",
     "si_ac_adapter": "AC アダプター",
-    "si_wireless": "無線モジュール"
+    "si_wireless": "無線モジュール",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

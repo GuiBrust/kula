@@ -532,5 +532,10 @@
     "psu_not_charging": "Laadt niet",
     "psu_status_unknown": "Onbekend",
     "si_ac_adapter": "Netadapter",
-    "si_wireless": "Draadloze module"
+    "si_wireless": "Draadloze module",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

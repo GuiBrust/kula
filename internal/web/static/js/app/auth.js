@@ -94,6 +94,42 @@ export function fetchConfig() {
                     if (el) el.classList.add('hidden');
                 });
             }
+            if (cfg.update_check) {
+                const btn = document.getElementById('btn-update-check');
+                const sep = document.getElementById('update-check-sep');
+                const link = document.getElementById('update-available-link');
+                if (sep) sep.classList.remove('hidden');
+                if (btn) {
+                    btn.classList.remove('hidden');
+                    if (!btn.dataset.bound) {
+                        btn.dataset.bound = '1';
+                        btn.addEventListener('click', async () => {
+                            btn.disabled = true;
+                            btn.textContent = i18n.t('checking_updates');
+                            try {
+                                const res = await fetch('api/update-check');
+                                const data = await res.json();
+                                if (!res.ok || data.check_failed) {
+                                    btn.textContent = i18n.t('update_check_failed');
+                                } else if (data.update_available && data.latest_version) {
+                                    btn.classList.add('hidden');
+                                    if (link) {
+                                        link.textContent = `${i18n.t('update_available')}: v${data.latest_version}`;
+                                        link.href = data.release_url || 'https://github.com/c0m4r/kula/releases';
+                                        link.classList.remove('hidden');
+                                    }
+                                } else {
+                                    btn.textContent = i18n.t('up_to_date');
+                                }
+                            } catch (_) {
+                                btn.textContent = i18n.t('update_check_failed');
+                            } finally {
+                                btn.disabled = false;
+                            }
+                        });
+                    }
+                }
+            }
             if (cfg.hostname) {
                 const hostnameEl = document.getElementById('hostname');
                 if (hostnameEl) hostnameEl.textContent = cfg.hostname;

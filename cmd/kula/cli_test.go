@@ -39,6 +39,7 @@ func TestParseCommandLine(t *testing.T) {
 		{[]string{"inspect", "--verbose", "-config", "c.yaml"}, "inspect", "c.yaml", true, []string{"--verbose", "-config", "c.yaml"}},
 		{[]string{"hash-password", "-config", "c.yaml"}, "hash-password", "c.yaml", true, []string{"-config", "c.yaml"}},
 		{[]string{"disks", "-config", "c.yaml"}, "disks", "c.yaml", true, []string{"-config", "c.yaml"}},
+		{[]string{"update", "--check", "-y"}, "update", "config.yaml", false, []string{"--check", "-y"}},
 	} {
 		var stderr bytes.Buffer
 		inv, err := parseCommandLine(tc.args, &stderr)
@@ -53,7 +54,7 @@ func TestParseCommandLine(t *testing.T) {
 		}
 	}
 
-	for _, command := range []string{"serve", "tui", "hash-password", "inspect", "disks"} {
+	for _, command := range []string{"serve", "tui", "hash-password", "inspect", "disks", "update"} {
 		for _, help := range []string{"--help", "-h"} {
 			var stderr bytes.Buffer
 			_, err := parseCommandLine([]string{command, "-config", "x.yaml", help}, &stderr)
@@ -135,7 +136,7 @@ func TestCLICommand(t *testing.T) {
 		}
 	}
 
-	for _, command := range []string{"serve", "tui", "hash-password", "inspect", "disks"} {
+	for _, command := range []string{"serve", "tui", "hash-password", "inspect", "disks", "update"} {
 		dir := t.TempDir()
 		code, out := runKulaCommand(t, dir, command, "-config", filepath.Join(dir, "new.yaml"), "--help")
 		if code != 0 || !strings.Contains(out, "Usage: kula [global flags] "+command) ||

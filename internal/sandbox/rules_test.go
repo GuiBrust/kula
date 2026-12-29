@@ -442,6 +442,21 @@ func TestSummaryListsOnlyGrants(t *testing.T) {
 	if want := "paths: /proc[ro] /sys[ro] " + configPath + "[ro] " + storage + "[rw], net: bind TCP/27960"; err != nil || got != want {
 		t.Errorf("serve on TCP: %q, %v; want %q", got, err, want)
 	}
+	if slices.Contains(rs.info, "update_check:connect-tcp/443") {
+		t.Errorf("update_check granted when disabled: %v", rs.info)
+	}
+
+	rs = &ruleset{}
+	_, err = rs.addServe(configPath, storage, config.WebConfig{Enabled: true, UI: true, Port: 27960, UpdateCheck: true}, noApps, noOllama)
+	if err != nil {
+		t.Fatalf("serve with update_check: %v", err)
+	}
+	if !slices.Contains(rs.info, "update_check:connect-tcp/443") {
+		t.Errorf("missing update_check TCP grant: %v", rs.info)
+	}
+	if !slices.Contains(rs.dnsNames, "api.github.com") {
+		t.Errorf("missing api.github.com DNS grant: %v", rs.dnsNames)
+	}
 
 	for _, tc := range []struct {
 		name, storage, want, wantErr string

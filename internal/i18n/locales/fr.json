@@ -532,5 +532,10 @@
     "psu_not_charging": "Pas en charge",
     "psu_status_unknown": "Inconnu",
     "si_ac_adapter": "Adaptateur secteur",
-    "si_wireless": "Module sans fil"
+    "si_wireless": "Module sans fil",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

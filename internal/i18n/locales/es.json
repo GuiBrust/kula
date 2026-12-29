@@ -532,5 +532,10 @@
     "psu_not_charging": "No se carga",
     "psu_status_unknown": "Desconocido",
     "si_ac_adapter": "Adaptador de CA",
-    "si_wireless": "Módulo inalámbrico"
+    "si_wireless": "Módulo inalámbrico",
+    "check_updates": "Buscar actualizaciones",
+    "checking_updates": "Comprobando...",
+    "up_to_date": "Actualizado",
+    "update_available": "Actualización disponible",
+    "update_check_failed": "Error al comprobar"
 }

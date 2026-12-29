@@ -532,5 +532,10 @@
     "psu_not_charging": "চার্জ হচ্ছে না",
     "psu_status_unknown": "অজানা",
     "si_ac_adapter": "AC অ্যাডাপ্টার",
-    "si_wireless": "ওয়্যারলেস মডিউল"
+    "si_wireless": "ওয়্যারলেস মডিউল",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

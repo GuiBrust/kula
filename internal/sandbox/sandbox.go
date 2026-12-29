@@ -43,6 +43,7 @@ import (
 
 	"kula/internal/collector"
 	"kula/internal/config"
+	"kula/internal/updater"
 
 	"github.com/landlock-lsm/go-landlock/landlock"
 	llsyscall "github.com/landlock-lsm/go-landlock/landlock/syscall"
@@ -644,8 +645,11 @@ func (rs *ruleset) addServe(configPath string, storageDir string, webCfg config.
 	if ollamaCfg.Enabled && ollamaCfg.URL != "" {
 		rs.addURL("ollama", ollamaCfg.URL)
 	}
+	if webCfg.Enabled && webCfg.UI && webCfg.UpdateCheck {
+		rs.addURL("update_check", updater.DefaultLatestReleaseURL)
+	}
 	rs.addDNS()
-	rs.loadSystemRoots(needsSystemRoots(appCfg, ollamaCfg))
+	rs.loadSystemRoots(needsSystemRoots(appCfg, ollamaCfg) || (webCfg.Enabled && webCfg.UI && webCfg.UpdateCheck))
 
 	return "paths: " + strings.Join(append([]string{"/proc[ro]", "/sys[ro]"}, paths...), " ") + webStatus, nil
 }

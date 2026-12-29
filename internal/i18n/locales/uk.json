@@ -532,5 +532,10 @@
     "psu_not_charging": "Не заряджається",
     "psu_status_unknown": "Невідомо",
     "si_ac_adapter": "Блок живлення",
-    "si_wireless": "Бездротовий модуль"
+    "si_wireless": "Бездротовий модуль",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

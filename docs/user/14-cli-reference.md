@@ -147,6 +147,10 @@ kula inspect
 # List disks with their persistent IDs
 kula disks
 
+# Check for or install the latest release (standalone binaries only)
+kula update --check
+kula update -y
+
 # Generate a password hash
 kula hash-password
 ```

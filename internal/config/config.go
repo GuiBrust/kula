@@ -160,6 +160,9 @@ type WebConfig struct {
 	// root unchanged. Normalized at load time: leading slash enforced, trailing
 	// slash stripped, "/" collapses to "".
 	BasePath string `yaml:"base_path"`
+	// UpdateCheck enables the opt-in /api/update-check endpoint and dashboard
+	// button to query GitHub Releases. Disabled by default so Kula never phones home.
+	UpdateCheck bool `yaml:"update_check"`
 }
 
 // TLSConfig makes the TCP listener an HTTPS one, served by Kula itself. The

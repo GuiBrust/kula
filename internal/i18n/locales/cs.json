@@ -532,5 +532,10 @@
     "psu_not_charging": "Nenabíjí se",
     "psu_status_unknown": "Neznámý",
     "si_ac_adapter": "Napájecí adaptér",
-    "si_wireless": "Bezdrátový modul"
+    "si_wireless": "Bezdrátový modul",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

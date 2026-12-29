@@ -532,5 +532,10 @@
     "psu_not_charging": "Şarj olmuyor",
     "psu_status_unknown": "Bilinmiyor",
     "si_ac_adapter": "AC adaptörü",
-    "si_wireless": "Kablosuz modül"
+    "si_wireless": "Kablosuz modül",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

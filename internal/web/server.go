@@ -61,6 +61,7 @@ type Server struct {
 	ollama          *ollamaClient
 	ollamaLimiter   *chatRateLimiter
 	ollamaMetaLim   *chatRateLimiter
+	updater         *updateChecker
 	hosts           *hostPolicy       // nil: every Host is answered (see host_check.go)
 	site            *Site             // what is served in place of Kula's dashboard and API; nil in Kula (see site.go)
 	locales         map[string][]byte // a site's translations by language, Kula's among them
@@ -117,6 +118,7 @@ func NewServer(cfg config.WebConfig, global config.GlobalConfig, c *collector.Co
 		ollama:          newOllamaClient(ollamaCfg),
 		ollamaLimiter:   newChatRateLimiter(),
 		ollamaMetaLim:   newMetaRateLimiter(),
+		updater:         newUpdateChecker(),
 		hosts:           newHostPolicy(cfg, machineHostname(), global.Hostname),
 		historySlots:    newHistoryLimiter(),
 		// Created here, not in Start: Shutdown runs on another goroutine and
@@ -627,6 +629,7 @@ func (s *Server) buildHandler() http.Handler {
 	apiMux.HandleFunc("/api/ollama/chat", s.handleOllamaChat)
 	apiMux.HandleFunc("/api/ollama/models", readOnly(s.handleOllamaModels))
 	apiMux.HandleFunc("/api/ollama/context", readOnly(s.handleOllamaContext))
+	apiMux.HandleFunc("/api/update-check", readOnly(s.handleUpdateCheck))
 	apiMux.HandleFunc("/api/", func(w http.ResponseWriter, _ *http.Request) {
 		jsonError(w, "not found", http.StatusNotFound)
 	})
@@ -1210,6 +1213,7 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 		"show_system_info":    s.global.ShowSystemInfo,
 		"show_system_details": s.global.ShowSystemDetails,
 		"show_version":        s.global.ShowVersion,
+		"update_check":        s.cfg.UpdateCheck,
 		"theme":               s.global.DefaultTheme,
 		"aggregation":         s.cfg.DefaultAggregation,
 		"graphs": map[string]interface{}{

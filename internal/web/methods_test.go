@@ -22,6 +22,7 @@ var readOnlyRoutes = []string{
 	"/api/i18n?lang=en",
 	"/api/ollama/models",
 	"/api/ollama/context",
+	"/api/update-check",
 }
 
 type methodResult struct {

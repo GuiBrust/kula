@@ -532,5 +532,10 @@
     "psu_not_charging": "Tidak mengisi daya",
     "psu_status_unknown": "Tidak diketahui",
     "si_ac_adapter": "Adaptor AC",
-    "si_wireless": "Modul nirkabel"
+    "si_wireless": "Modul nirkabel",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }

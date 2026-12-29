@@ -532,5 +532,10 @@
     "psu_not_charging": "ไม่ได้ชาร์จ",
     "psu_status_unknown": "ไม่ทราบ",
     "si_ac_adapter": "อะแดปเตอร์ไฟ AC",
-    "si_wireless": "โมดูลไร้สาย"
+    "si_wireless": "โมดูลไร้สาย",
+    "check_updates": "Check for updates",
+    "checking_updates": "Checking...",
+    "up_to_date": "Up to date",
+    "update_available": "Update available",
+    "update_check_failed": "Update check failed"
 }
